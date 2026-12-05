@@ -1,0 +1,181 @@
+{
+  "A": {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "testfire.net.",
+        "type": 1
+      }
+    ],
+    "Answer": [
+      {
+        "name": "testfire.net.",
+        "type": 1,
+        "TTL": 20841,
+        "data": "65.61.137.117"
+      }
+    ]
+  },
+  "AAAA": {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "testfire.net.",
+        "type": 28
+      }
+    ],
+    "Authority": [
+      {
+        "name": "testfire.net.",
+        "type": 6,
+        "TTL": 1800,
+        "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+      }
+    ],
+    "Comment": "Response from 2600:1401:2::63."
+  },
+  "MX": {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "testfire.net.",
+        "type": 15
+      }
+    ],
+    "Authority": [
+      {
+        "name": "testfire.net.",
+        "type": 6,
+        "TTL": 1800,
+        "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+      }
+    ],
+    "Comment": "Response from 96.7.50.64."
+  },
+  "NS": {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "testfire.net.",
+        "type": 2
+      }
+    ],
+    "Answer": [
+      {
+        "name": "testfire.net.",
+        "type": 2,
+        "TTL": 21600,
+        "data": "eur2.akam.net."
+      },
+      {
+        "name": "testfire.net.",
+        "type": 2,
+        "TTL": 21600,
+        "data": "usc3.akam.net."
+      },
+      {
+        "name": "testfire.net.",
+        "type": 2,
+        "TTL": 21600,
+        "data": "eur5.akam.net."
+      },
+      {
+        "name": "testfire.net.",
+        "type": 2,
+        "TTL": 21600,
+        "data": "usw2.akam.net."
+      },
+      {
+        "name": "testfire.net.",
+        "type": 2,
+        "TTL": 21600,
+        "data": "ns1-99.akam.net."
+      },
+      {
+        "name": "testfire.net.",
+        "type": 2,
+        "TTL": 21600,
+        "data": "usc2.akam.net."
+      },
+      {
+        "name": "testfire.net.",
+        "type": 2,
+        "TTL": 21600,
+        "data": "ns1-206.akam.net."
+      },
+      {
+        "name": "testfire.net.",
+        "type": 2,
+        "TTL": 21600,
+        "data": "asia3.akam.net."
+      }
+    ],
+    "Comment": "Response from 2600:1401:2::ce."
+  },
+  "TXT": {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "testfire.net.",
+        "type": 16
+      }
+    ],
+    "Answer": [
+      {
+        "name": "testfire.net.",
+        "type": 16,
+        "TTL": 1800,
+        "data": "v=spf1 mx/24 -all"
+      }
+    ],
+    "Comment": "Response from 2600:1401:2::63."
+  },
+  "DMARC": {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "_dmarc.testfire.net.",
+        "type": 16
+      }
+    ],
+    "Answer": [
+      {
+        "name": "_dmarc.testfire.net.",
+        "type": 16,
+        "TTL": 7200,
+        "data": "v=DMARC1; p=reject; fo=1; rua=mailto:dmarc_rua@emaildefense.proofpoint.com; ruf=mailto:dmarc_ruf@emaildefense.proofpoint.com"
+      }
+    ],
+    "Comment": "Response from 193.108.91.206."
+  }
+}

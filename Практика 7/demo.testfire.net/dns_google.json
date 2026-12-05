@@ -1,0 +1,162 @@
+{
+  "A": {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "demo.testfire.net.",
+        "type": 1
+      }
+    ],
+    "Answer": [
+      {
+        "name": "demo.testfire.net.",
+        "type": 1,
+        "TTL": 21600,
+        "data": "65.61.137.117"
+      }
+    ],
+    "Comment": "Response from 2600:1401:2::ce."
+  },
+  "AAAA": {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "demo.testfire.net.",
+        "type": 28
+      }
+    ],
+    "Authority": [
+      {
+        "name": "testfire.net.",
+        "type": 6,
+        "TTL": 1800,
+        "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+      }
+    ],
+    "Comment": "Response from 193.108.91.206."
+  },
+  "MX": {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "demo.testfire.net.",
+        "type": 15
+      }
+    ],
+    "Authority": [
+      {
+        "name": "testfire.net.",
+        "type": 6,
+        "TTL": 1800,
+        "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+      }
+    ],
+    "Comment": "Response from 193.108.91.206."
+  },
+  "NS": {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "demo.testfire.net.",
+        "type": 2
+      }
+    ],
+    "Authority": [
+      {
+        "name": "testfire.net.",
+        "type": 6,
+        "TTL": 860,
+        "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+      }
+    ]
+  },
+  "TXT": {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "demo.testfire.net.",
+        "type": 16
+      }
+    ],
+    "Authority": [
+      {
+        "name": "testfire.net.",
+        "type": 6,
+        "TTL": 1800,
+        "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+      }
+    ],
+    "Comment": "Response from 184.26.161.64."
+  },
+  "DMARC": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "_dmarc.demo.testfire.net.",
+        "type": 16
+      }
+    ],
+    "Authority": [
+      {
+        "name": "testfire.net.",
+        "type": 6,
+        "TTL": 1800,
+        "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+      }
+    ],
+    "Comment": "Response from 193.108.91.206."
+  },
+  "PTR 65.61.137.117": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "117.137.61.65.in-addr.arpa.",
+        "type": 12
+      }
+    ],
+    "Authority": [
+      {
+        "name": "137.61.65.in-addr.arpa.",
+        "type": 6,
+        "TTL": 300,
+        "data": "ns.rackspace.com. hostmaster.rackspace.com. 1647976220 3600 300 1814400 300"
+      }
+    ],
+    "Comment": "Response from 65.61.188.4."
+  }
+}

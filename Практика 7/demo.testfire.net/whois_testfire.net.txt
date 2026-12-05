@@ -1,0 +1,19 @@
+03.12.2026 11:26 (МСК). WHOIS: testfire.net
+Источник: python-whois (WHOIS, порт 43)
+
+Публичные регистрационные поля
+domain_name: TESTFIRE.NET
+registrar: Amazon Registrar, Inc.
+updated_date: 2026-06-18 13:57:11+00:00
+creation_date: 1999-07-23 13:52:32+00:00
+expiration_date: 2027-07-23 13:52:32+00:00
+name_servers: ASIA3.AKAM.NET; EUR2.AKAM.NET; EUR5.AKAM.NET; NS1-206.AKAM.NET; NS1-99.AKAM.NET; USC2.AKAM.NET; USC3.AKAM.NET; USW2.AKAM.NET
+status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+dnssec: unsigned
+
+Поля с маркерами маскировки источника
+emails: [замаскировано источником]
+org: [замаскировано источником]
+tech_org: [замаскировано источником]
+admin_org: [замаскировано источником]
+Дополнительно исключено полей: 10

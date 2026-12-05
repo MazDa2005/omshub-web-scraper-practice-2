@@ -1,0 +1,458 @@
+{
+  "target": "demo.testfire.net",
+  "category": "b",
+  "justification": "HCLSoftware прямо указывает demo.testfire.net как демонстрационную цель в учебном руководстве AppScan. Практика ограничена опубликованными данными и штатным TLS-подключением.",
+  "run_at": "03.12.2026 11:26",
+  "whois_domain": "testfire.net",
+  "whois": {
+    "method": "python-whois (WHOIS, порт 43)",
+    "visible": {
+      "domain_name": "TESTFIRE.NET",
+      "registrar": "Amazon Registrar, Inc.",
+      "updated_date": "2026-06-18 13:57:11+00:00",
+      "creation_date": "1999-07-23 13:52:32+00:00",
+      "expiration_date": "2027-07-23 13:52:32+00:00",
+      "name_servers": [
+        "ASIA3.AKAM.NET",
+        "EUR2.AKAM.NET",
+        "EUR5.AKAM.NET",
+        "NS1-206.AKAM.NET",
+        "NS1-99.AKAM.NET",
+        "USC2.AKAM.NET",
+        "USC3.AKAM.NET",
+        "USW2.AKAM.NET"
+      ],
+      "status": "clientTransferProhibited https://icann.org/epp#clientTransferProhibited",
+      "dnssec": "unsigned"
+    },
+    "masked": {
+      "emails": "Значение замаскировано источником",
+      "org": "Значение замаскировано источником",
+      "tech_org": "Значение замаскировано источником",
+      "admin_org": "Значение замаскировано источником"
+    },
+    "absent": [
+      "reseller",
+      "referral_url"
+    ],
+    "error": null,
+    "scrubbed_items": 10
+  },
+  "dns": {
+    "A": {
+      "status": "ok",
+      "records": [
+        "65.61.137.117"
+      ]
+    },
+    "AAAA": {
+      "status": "записи этого типа нет",
+      "records": []
+    },
+    "MX": {
+      "status": "записи этого типа нет",
+      "records": []
+    },
+    "NS": {
+      "status": "записи этого типа нет",
+      "records": []
+    },
+    "TXT": {
+      "status": "записи этого типа нет",
+      "records": []
+    },
+    "DMARC": {
+      "status": "имя не существует (NXDOMAIN)",
+      "records": []
+    },
+    "PTR": {
+      "65.61.137.117": []
+    }
+  },
+  "tls": {
+    "chain_verified": false,
+    "error": "проверка цепочки не пройдена: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:992)",
+    "tls_version": "TLSv1.2",
+    "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+    "subject": "CN=demo.testfire.net",
+    "subject_org": null,
+    "issuer": "CN=Sectigo RSA Domain Validation Secure Server CA,O=Sectigo Limited,L=Salford,ST=Greater Manchester,C=GB",
+    "issuer_org": "Sectigo Limited",
+    "not_before": "2025-05-21 00:00:00+00:00",
+    "not_after": "2026-06-21 23:59:59+00:00",
+    "serial": "0x850b6e8f99775ebc97689eb83fb716d",
+    "san": [
+      "demo.testfire.net"
+    ]
+  },
+  "ct": {
+    "source": "crt.sh",
+    "certs_found": 24,
+    "names": [
+      "demo.testfire.net"
+    ],
+    "issuers": [
+      "C=AT, O=ZeroSSL, CN=ZeroSSL RSA Domain Secure Site CA",
+      "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+      "C=US, O=\"Entrust, Inc.\", OU=See www.entrust.net/legal-terms, OU=\"(c) 2012 Entrust, Inc. - for authorized use only\", CN=Entrust Certification Authority - L1K",
+      "C=US, O=Let's Encrypt, CN=R3"
+    ],
+    "error": null
+  },
+  "ct_resolved": {},
+  "ip_rdap": {
+    "65.61.137.117": {
+      "name": "RACKS-8-189343775333749",
+      "country": null,
+      "handle": "NET-65-61-137-64-1",
+      "range": "65.61.137.64 - 65.61.137.127"
+    }
+  },
+  "shodan": {
+    "used": false
+  },
+  "dns_google": {
+    "A": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "demo.testfire.net.",
+          "type": 1
+        }
+      ],
+      "Answer": [
+        {
+          "name": "demo.testfire.net.",
+          "type": 1,
+          "TTL": 21600,
+          "data": "65.61.137.117"
+        }
+      ],
+      "Comment": "Response from 2600:1401:2::ce."
+    },
+    "AAAA": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "demo.testfire.net.",
+          "type": 28
+        }
+      ],
+      "Authority": [
+        {
+          "name": "testfire.net.",
+          "type": 6,
+          "TTL": 1800,
+          "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+        }
+      ],
+      "Comment": "Response from 193.108.91.206."
+    },
+    "MX": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "demo.testfire.net.",
+          "type": 15
+        }
+      ],
+      "Authority": [
+        {
+          "name": "testfire.net.",
+          "type": 6,
+          "TTL": 1800,
+          "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+        }
+      ],
+      "Comment": "Response from 193.108.91.206."
+    },
+    "NS": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "demo.testfire.net.",
+          "type": 2
+        }
+      ],
+      "Authority": [
+        {
+          "name": "testfire.net.",
+          "type": 6,
+          "TTL": 860,
+          "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+        }
+      ]
+    },
+    "TXT": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "demo.testfire.net.",
+          "type": 16
+        }
+      ],
+      "Authority": [
+        {
+          "name": "testfire.net.",
+          "type": 6,
+          "TTL": 1800,
+          "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+        }
+      ],
+      "Comment": "Response from 184.26.161.64."
+    },
+    "DMARC": {
+      "Status": 3,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "_dmarc.demo.testfire.net.",
+          "type": 16
+        }
+      ],
+      "Authority": [
+        {
+          "name": "testfire.net.",
+          "type": 6,
+          "TTL": 1800,
+          "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+        }
+      ],
+      "Comment": "Response from 193.108.91.206."
+    },
+    "PTR 65.61.137.117": {
+      "Status": 3,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "117.137.61.65.in-addr.arpa.",
+          "type": 12
+        }
+      ],
+      "Authority": [
+        {
+          "name": "137.61.65.in-addr.arpa.",
+          "type": 6,
+          "TTL": 300,
+          "data": "ns.rackspace.com. hostmaster.rackspace.com. 1647976220 3600 300 1814400 300"
+        }
+      ],
+      "Comment": "Response from 65.61.188.4."
+    }
+  },
+  "dns_google_apex": {
+    "A": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "testfire.net.",
+          "type": 1
+        }
+      ],
+      "Answer": [
+        {
+          "name": "testfire.net.",
+          "type": 1,
+          "TTL": 20841,
+          "data": "65.61.137.117"
+        }
+      ]
+    },
+    "AAAA": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "testfire.net.",
+          "type": 28
+        }
+      ],
+      "Authority": [
+        {
+          "name": "testfire.net.",
+          "type": 6,
+          "TTL": 1800,
+          "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+        }
+      ],
+      "Comment": "Response from 2600:1401:2::63."
+    },
+    "MX": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "testfire.net.",
+          "type": 15
+        }
+      ],
+      "Authority": [
+        {
+          "name": "testfire.net.",
+          "type": 6,
+          "TTL": 1800,
+          "data": "asia3.akam.net. hostmaster.akamai.com. 1366025607 43200 7200 604800 86400"
+        }
+      ],
+      "Comment": "Response from 96.7.50.64."
+    },
+    "NS": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "testfire.net.",
+          "type": 2
+        }
+      ],
+      "Answer": [
+        {
+          "name": "testfire.net.",
+          "type": 2,
+          "TTL": 21600,
+          "data": "eur2.akam.net."
+        },
+        {
+          "name": "testfire.net.",
+          "type": 2,
+          "TTL": 21600,
+          "data": "usc3.akam.net."
+        },
+        {
+          "name": "testfire.net.",
+          "type": 2,
+          "TTL": 21600,
+          "data": "eur5.akam.net."
+        },
+        {
+          "name": "testfire.net.",
+          "type": 2,
+          "TTL": 21600,
+          "data": "usw2.akam.net."
+        },
+        {
+          "name": "testfire.net.",
+          "type": 2,
+          "TTL": 21600,
+          "data": "ns1-99.akam.net."
+        },
+        {
+          "name": "testfire.net.",
+          "type": 2,
+          "TTL": 21600,
+          "data": "usc2.akam.net."
+        },
+        {
+          "name": "testfire.net.",
+          "type": 2,
+          "TTL": 21600,
+          "data": "ns1-206.akam.net."
+        },
+        {
+          "name": "testfire.net.",
+          "type": 2,
+          "TTL": 21600,
+          "data": "asia3.akam.net."
+        }
+      ],
+      "Comment": "Response from 2600:1401:2::ce."
+    },
+    "TXT": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "testfire.net.",
+          "type": 16
+        }
+      ],
+      "Answer": [
+        {
+          "name": "testfire.net.",
+          "type": 16,
+          "TTL": 1800,
+          "data": "v=spf1 mx/24 -all"
+        }
+      ],
+      "Comment": "Response from 2600:1401:2::63."
+    },
+    "DMARC": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "_dmarc.testfire.net.",
+          "type": 16
+        }
+      ],
+      "Answer": [
+        {
+          "name": "_dmarc.testfire.net.",
+          "type": 16,
+          "TTL": 7200,
+          "data": "v=DMARC1; p=reject; fo=1; rua=mailto:dmarc_rua@emaildefense.proofpoint.com; ruf=mailto:dmarc_ruf@emaildefense.proofpoint.com"
+        }
+      ],
+      "Comment": "Response from 193.108.91.206."
+    }
+  },
+  "dns_google_apex_date": "04.12.2026"
+}
