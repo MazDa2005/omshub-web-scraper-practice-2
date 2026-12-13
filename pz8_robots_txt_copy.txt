@@ -1,0 +1,19 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /api/og/
+Disallow: /user/
+
+# Googlebot
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /api/og/
+Disallow: /user/
+
+# Host
+Host: https://omshub.org
+
+# Sitemaps
+Sitemap: https://omshub.org/sitemap.xml

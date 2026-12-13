@@ -49,7 +49,7 @@ def utc_now():
 def url_allowed(url, navigation=False):
     parsed = urlsplit(url)
     path = unquote(parsed.path).lower()
-    if parsed.scheme != "https" or parsed.netloc != "omshub.org":
+    if parsed.scheme != "https" or parsed.netloc not in ("omshub.org", "www.omshub.org"):
         return False
     if path in ("/api", "/user") or path.startswith(("/api/", "/user/")):
         return False
@@ -107,8 +107,11 @@ class BrowserGuard:
             if url_allowed(url, navigation) or self.is_pagination_request(url, request["method"], resource_type):
                 session.send("Fetch.continueRequest", request_id)
                 return
-            if urlsplit(url).hostname in ("omshub.org", "www.omshub.org") or navigation:
-                self.stop("Интерфейс попытался открыть запрещённый путь. Запрос отменён.")
+            address = urlsplit(url)
+            if address.hostname in ("omshub.org", "www.omshub.org") or navigation:
+                # Параметры, фрагмент и учётные данные не нужны для диагностики.
+                target = f"{address.scheme}://{address.hostname or ''}{address.path}"
+                self.stop(f"Запрещённый запрос отменён: {target} ({resource_type}).")
         session.send("Fetch.failRequest", {**request_id, "errorReason": "BlockedByClient"})
 
     def is_pagination_request(self, url, method, resource_type):
@@ -119,7 +122,7 @@ class BrowserGuard:
             and resource_type in ("Fetch", "XHR")
             and parsed.scheme == "https"
             and parsed.netloc in ("omshub.org", "www.omshub.org")
-            and parsed.path == "/api/reviews/recent"
+            and parsed.path in ("/api/reviews", "/api/reviews/recent")
         )
 
     def observe_response(self, response):
@@ -239,13 +242,13 @@ def capture(page, guard, code, save, timeout):
         reason = str(exc)
         raise
     except Exception as exc:
+        reason = f"сбой чтения страницы ({type(exc).__name__})"
         try:
-            guard.check(page)
+            guard.check(None if page.is_closed() else page)
         except StopCollection as blocked:
             reason = str(blocked)
             raise
-        reason = f"сбой чтения страницы ({type(exc).__name__})"
-        if total is None:
+        if total is None or page.is_closed():
             raise StopCollection(f"{code}: {reason}.") from None
     finally:
         if code == CONTROL:
@@ -354,6 +357,7 @@ def main():
             visited = False
             for code in (*COURSES, CONTROL):
                 if code in entries and report_course(code, entries[code])[0]:
+                    LOG.info("%s: полный курс из чекпоинта, повторный сбор пропущен.", code)
                     continue
                 if visited:
                     page.wait_for_timeout(3000)
