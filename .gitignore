@@ -1,3 +1,44 @@
 # Секреты и локальное окружение
 .env
 .env.local
+.env.*
+!.env.example
+
+# Окружения Python, кэши и временные файлы
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+/tmp/
+/out/
+.DS_Store
+Thumbs.db
+~$*
+
+# Локальные выгрузки, отчёты и результаты запусков
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.jsonl
+*.log
+*.docx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*_stats.txt
+*_results.json
+dns_google*.json
+whois_*.txt
+robots_txt_copy.txt
+pz8_robots_txt_copy.txt
+
+# Корневые копии вспомогательных скриптов размещены по практикам
+/make_synthetic.py
+/test_retry_demo.py
