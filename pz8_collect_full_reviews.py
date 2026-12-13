@@ -89,46 +89,34 @@ class BrowserGuard:
         if self.reason:
             raise StopCollection(self.reason)
 
-    def route(self, route):
-        request = route.request
-        navigation = request.is_navigation_request()
-        if self.reason:
-            route.abort()
-            return
-        if self.is_pagination_request(request):
-            route.continue_()
-            return
-        if not url_allowed(request.url, navigation):
-            parsed = urlsplit(request.url)
-            if parsed.hostname in ("omshub.org", "www.omshub.org") or navigation:
-                self.stop("Интерфейс попытался открыть запрещённый путь. Запрос отменён.")
-            route.abort()
-            return
-        try:
-            # Каждый переход проверяется отдельно. Playwright не вызывает
-            # route повторно при автоматическом HTTP-редиректе.
-            response = route.fetch(max_redirects=0, max_retries=0, timeout=15000)
-            if response.status in (403, 429):
-                self.stop(f"OMSHub вернул HTTP {response.status}.")
-            if 300 <= response.status < 400 and "location" in response.headers:
-                self.stop("OMSHub вернул HTTP-редирект. Переход отменён.")
-            if response.headers.get("cf-mitigated") == "challenge":
-                self.stop("OMSHub вернул страницу проверки Cloudflare.")
-            if self.reason:
-                route.abort()
-            else:
-                route.fulfill(response=response)
-        except Exception as exc:
-            self.stop(f"Сетевой запрос не завершён ({type(exc).__name__}).")
-            route.abort()
+    def install(self, context, page):
+        # Chromium сам загружает страницу. CDP проверяет URL каждого
+        # запроса, включая следующий адрес после HTTP-редиректа.
+        session = context.new_cdp_session(page)
+        session.on("Fetch.requestPaused", lambda event: self.filter_request(session, event))
+        page.on("response", self.observe_response)
+        session.send("Fetch.enable", {"patterns": [{"requestStage": "Request"}]})
 
-    def is_pagination_request(self, request):
-        parsed = urlsplit(request.url)
+    def filter_request(self, session, event):
+        request = event["request"]
+        url = request["url"]
+        resource_type = event.get("resourceType")
+        navigation = resource_type == "Document"
+        request_id = {"requestId": event["requestId"]}
+        if not self.reason:
+            if url_allowed(url, navigation) or self.is_pagination_request(url, request["method"], resource_type):
+                session.send("Fetch.continueRequest", request_id)
+                return
+            if urlsplit(url).hostname in ("omshub.org", "www.omshub.org") or navigation:
+                self.stop("Интерфейс попытался открыть запрещённый путь. Запрос отменён.")
+        session.send("Fetch.failRequest", {**request_id, "errorReason": "BlockedByClient"})
+
+    def is_pagination_request(self, url, method, resource_type):
+        parsed = urlsplit(url)
         return (
             self.loading_more
-            and request.method == "GET"
-            and request.resource_type in ("fetch", "xhr")
-            and not request.is_navigation_request()
+            and method == "GET"
+            and resource_type in ("Fetch", "XHR")
             and parsed.scheme == "https"
             and parsed.netloc in ("omshub.org", "www.omshub.org")
             and parsed.path == "/api/reviews/recent"
@@ -351,8 +339,7 @@ def main():
             context = browser.new_context(service_workers="block")
             page = context.new_page()
             guard = BrowserGuard()
-            page.on("response", guard.observe_response)
-            context.route("**/*", guard.route)
+            guard.install(context, page)
             context.route_web_socket("**/*", lambda ws: ws.close())
             LOG.info("Загрузка %s/robots.txt перед открытием курсов.", BASE)
             response = guard.goto(page, f"{BASE}/robots.txt")
