@@ -5,3 +5,4 @@ networkx>=3.0
 matplotlib
 numpy
 scipy
+playwright>=1.56
