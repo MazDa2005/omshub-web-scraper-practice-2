@@ -61,6 +61,7 @@ def url_allowed(url, navigation=False):
 class BrowserGuard:
     def __init__(self):
         self.reason = None
+        self.loading_more = False
 
     def stop(self, reason):
         if self.reason is None:
@@ -94,9 +95,12 @@ class BrowserGuard:
         if self.reason:
             route.abort()
             return
+        if self.is_pagination_request(request):
+            route.continue_()
+            return
         if not url_allowed(request.url, navigation):
             parsed = urlsplit(request.url)
-            if parsed.hostname == "omshub.org" or navigation:
+            if parsed.hostname in ("omshub.org", "www.omshub.org") or navigation:
                 self.stop("Интерфейс попытался открыть запрещённый путь. Запрос отменён.")
             route.abort()
             return
@@ -117,6 +121,26 @@ class BrowserGuard:
         except Exception as exc:
             self.stop(f"Сетевой запрос не завершён ({type(exc).__name__}).")
             route.abort()
+
+    def is_pagination_request(self, request):
+        parsed = urlsplit(request.url)
+        return (
+            self.loading_more
+            and request.method == "GET"
+            and request.resource_type in ("fetch", "xhr")
+            and not request.is_navigation_request()
+            and parsed.scheme == "https"
+            and parsed.netloc in ("omshub.org", "www.omshub.org")
+            and parsed.path == "/api/reviews/recent"
+        )
+
+    def observe_response(self, response):
+        if urlsplit(response.url).hostname not in ("omshub.org", "www.omshub.org"):
+            return
+        if response.status in (403, 429):
+            self.stop(f"OMSHub вернул HTTP {response.status}.")
+        if response.headers.get("cf-mitigated") == "challenge":
+            self.stop("OMSHub вернул страницу проверки Cloudflare.")
 
     def goto(self, page, url):
         self.check()
@@ -206,9 +230,13 @@ def capture(page, guard, code, save, timeout):
                 reason = "кнопка исчезла"
                 break
             guard.check(page)
-            button.click(timeout=6500)
-            rounds += 1
-            wait_for_growth(page, guard, card_count, timeout)
+            guard.loading_more = True
+            try:
+                button.click(timeout=6500)
+                rounds += 1
+                wait_for_growth(page, guard, card_count, timeout)
+            finally:
+                guard.loading_more = False
             page.wait_for_timeout(750)
             guard.check(page)
             new_rows, new_count = parse_cards(page, code, url)
@@ -323,8 +351,10 @@ def main():
             context = browser.new_context(service_workers="block")
             page = context.new_page()
             guard = BrowserGuard()
+            page.on("response", guard.observe_response)
             context.route("**/*", guard.route)
             context.route_web_socket("**/*", lambda ws: ws.close())
+            LOG.info("Загрузка %s/robots.txt перед открытием курсов.", BASE)
             response = guard.goto(page, f"{BASE}/robots.txt")
             guard.check(page)
             if "text/plain" not in response.headers.get("content-type", ""):
