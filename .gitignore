@@ -47,8 +47,9 @@ pz8_robots_txt_copy.txt
 /practice5/out/private/
 /review_work/
 
-# ПЗ8 на проверке, публикация пока отложена
-/practice8/
+# В ПЗ8 публикуется только скрипт
+/practice8/*
+!/practice8/pz8_collect_full_reviews.py
 
 # В ПЗ7 публикуется только демонстрационный кейс
 /Практика 7/*
