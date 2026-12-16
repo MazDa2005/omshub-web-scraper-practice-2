@@ -16,12 +16,14 @@ import pandas as pd
 from networkx.algorithms import community as nxc
 
 p = argparse.ArgumentParser()
-p.add_argument("--edges", default="edges_private.csv")
+PRACTICE_DIR = Path(__file__).resolve().parent
+p.add_argument("--edges", default=PRACTICE_DIR / "edges_private.csv")
 p.add_argument("--seed", type=int, default=42)
 p.add_argument("--k-sample", type=int, default=500, help="k для приближённой betweenness, если n > k")
 p.add_argument("--plot-top", type=int, default=250, help="сколько узлов рисовать")
 args = p.parse_args()
-OUT, PRIV = Path("out"), Path("out/private")
+OUT = PRACTICE_DIR / "out"
+PRIV = OUT / "private"
 OUT.mkdir(exist_ok=True); PRIV.mkdir(parents=True, exist_ok=True)
 
 # ---------- Этап 8 (раньше всех остальных): анонимизация ----------

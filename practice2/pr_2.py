@@ -37,7 +37,7 @@ SEED_COURSES = [
     "CS-6290", "CS-7638", "CS-6340", "CS-6262",
 ]
 
-OUT_DIR = Path(".")
+OUT_DIR = Path(__file__).resolve().parent
 CHECKPOINT = OUT_DIR / "checkpoint_omshub.jsonl"
 LOG_FILE = OUT_DIR / "scrape.log"
 ROBOTS_COPY = OUT_DIR / "robots_txt_copy.txt"

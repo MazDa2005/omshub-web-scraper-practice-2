@@ -47,7 +47,7 @@ PAGE_SIZE = 50                 # записей за один запрос (GitH
 SOFT_PAUSE = 0.3               # мягкая пауза между запросами сверх retry-политики (лекция 3, листинг 3)
 TIMEOUT = 15
 
-OUT_DIR = Path(".")
+OUT_DIR = Path(__file__).resolve().parent
 LOG_FILE = OUT_DIR / "api_scrape.log"
 CSV_FILE = OUT_DIR / "github_repos_dataset.csv"
 CHECKPOINT = OUT_DIR / "checkpoint_api.jsonl"
@@ -254,7 +254,7 @@ def main() -> None:
                      help="поисковый запрос GitHub (синтаксис https://docs.github.com/search-syntax)")
     ap.add_argument("--max-pages", type=int, default=10)
     ap.add_argument("--fresh", action="store_true")
-    ap.add_argument("--pz2-csv", default="omshub_reviews_dataset.csv",
+    ap.add_argument("--pz2-csv", default=str(OUT_DIR.parent / "practice2" / "omshub_reviews_dataset.csv"),
                      help="путь к датасету ПЗ2 для сопоставления (этап 8)")
     args = ap.parse_args()
 

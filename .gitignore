@@ -42,3 +42,7 @@ pz8_robots_txt_copy.txt
 # Корневые копии вспомогательных скриптов размещены по практикам
 /make_synthetic.py
 /test_retry_demo.py
+
+# Частные результаты графа и рабочие материалы аудита
+/practice5/out/private/
+/review_work/

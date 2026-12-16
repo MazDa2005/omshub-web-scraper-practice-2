@@ -55,7 +55,7 @@ SMALL_SEL = 'p[data-size="xs"]'
 STAT_SEL = 'p[data-size="lg"]'
 BODY_SEL = "div.review-body"
 
-OUT_DIR = Path(".")
+OUT_DIR = Path(__file__).resolve().parent
 LOG_FILE = OUT_DIR / "pz4_headless.log"
 CSV_FILE = OUT_DIR / "dynamic_page_dataset.csv"
 STATS_FILE = OUT_DIR / "pz4_stats.txt"

@@ -28,8 +28,9 @@ API = "https://api.github.com/graphql"
 PAGE_SIZE = 25            # issue/PR на страницу
 COMMENTS_PER_ITEM = 50    # комментариев на issue/PR (больше -> усечение, фиксируется в логе)
 SOFT_PAUSE = 0.3
-OUT_CSV = Path("edges_private.csv")
-CHECKPOINT = Path("checkpoint_graph.jsonl")
+PRACTICE_DIR = Path(__file__).resolve().parent
+OUT_CSV = PRACTICE_DIR / "edges_private.csv"
+CHECKPOINT = PRACTICE_DIR / "checkpoint_graph.jsonl"
 HASH_SALT = "pz5-local-salt"   # хэш нужен только для сравнения внутри датасета
 
 QUERY = """
@@ -160,7 +161,7 @@ def main():
     ap.add_argument("--kinds", default="issues,pullRequests")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s",
-                        handlers=[logging.StreamHandler(), logging.FileHandler("graph_collect.log", encoding="utf-8")])
+                        handlers=[logging.StreamHandler(), logging.FileHandler(PRACTICE_DIR / "graph_collect.log", encoding="utf-8")])
     load_dotenv()
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
