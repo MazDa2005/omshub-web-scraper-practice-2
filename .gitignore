@@ -46,3 +46,6 @@ pz8_robots_txt_copy.txt
 # Частные результаты графа и рабочие материалы аудита
 /practice5/out/private/
 /review_work/
+
+# ПЗ8 на проверке, публикация пока отложена
+/practice8/
