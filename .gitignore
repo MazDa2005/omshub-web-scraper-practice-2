@@ -47,9 +47,13 @@ pz8_robots_txt_copy.txt
 /practice5/out/private/
 /review_work/
 
-# В ПЗ8 публикуется только скрипт
+# Публикуемые файлы ПЗ8
 /practice8/*
 !/practice8/pz8_collect_full_reviews.py
+!/practice8/pz8_checkpoint.jsonl
+!/practice8/pz8_full_reviews.csv
+!/practice8/pz8_robots_txt_copy.txt
+!/practice8/pz8_stats.txt
 
 # В ПЗ7 публикуется только демонстрационный кейс
 /Практика 7/*
