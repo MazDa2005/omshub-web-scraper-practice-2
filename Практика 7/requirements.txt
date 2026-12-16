@@ -1,5 +1,0 @@
-dnspython
-python-whois
-cryptography
-requests
-python-docx
